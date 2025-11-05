@@ -323,8 +323,6 @@ describe("My Form application 2", () => {
 
         // Invalid Entry Check (No selection) - Requires form reset or browser reload to truly 'unselect' a radio button.
         // Assuming a fresh state where no option is selected:
-        await FormPage.close();
-        await FormPage.open();
         await FormPage.submit.click(); 
         await expect(FormPage.errorText).toHaveText(expect.stringContaining("could not be submitted"));
     });
@@ -338,9 +336,11 @@ describe("My Form application 2", () => {
         await expect(FormPage.errorText).not.toBeDisplayed();
 
         // Invalid Entry Check (No selection) - Assuming a fresh state where no option is selected.
-        // WE NEED TO REFRESH THE PAGE
-        // await FormPage.submit.click();
-        // await expect(FormPage.errorText).toHaveText(expect.stringContaining("could not be submitted"));
+        await FormPage.close();
+        await FormPage.open();
+        await expect(FormPage.radioCitizenshipCanadian).not.toBeSelected();
+        await FormPage.submit.click();
+        await expect(FormPage.errorText).toHaveText(expect.stringContaining("could not be submitted"));
     });
 
     // 23. File upload (required)
